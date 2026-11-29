@@ -154,7 +154,7 @@
                 ⚽ Ficha de tu Club: {{ miClubEnTabla?.nombre || store.miEquipo?.nombre || 'Tu Equipo' }}
               </div>
               <div class="text-caption text-indigo-9">
-                Tu club se ubica en el <strong>Puesto {{ miClubEnTabla?.pos ? `${miClubEnTabla.pos}°` : '—' }}</strong> con <strong>{{ miClubEnTabla?.pts || 0 }} pts</strong> oficiales ({{ miClubEnTabla?.pj || 0 }} PJ, {{ miClubEnTabla?.pg || 0 }} PG, {{ miClubEnTabla?.pe || 0 }} PE, {{ miClubEnTabla?.pp || 0 }} PP). Como jugador, tienes tu resumen enfocado en tu club.
+                Tu club se ubica en el <strong>Puesto {{ miClubEnTabla?.pos ? `${miClubEnTabla.pos}°` : '—' }}</strong> con <strong>{{ miClubEnTabla?.pts || 0 }} pts</strong> oficiales ({{ miClubEnTabla?.pj || 0 }} PJ, {{ miClubEnTabla?.pg || 0 }} PG, {{ miClubEnTabla?.pe || 0 }} PE, {{ miClubEnTabla?.pp || 0 }} PP). Puedes consultar la tabla general con todos los clubes del torneo.
               </div>
             </div>
             <q-badge color="indigo-8" text-color="white" class="text-weight-bolder q-px-sm q-py-xs font-12 shadow-1">
@@ -289,6 +289,7 @@
           :mi-club-en-tabla="miClubEnTabla"
           :es-organizador="store.esOrganizador"
           :es-entrenador="store.esEntrenador"
+          :es-jugador="store.esJugador"
           :mi-equipo-nombre="store.miEquipo?.nombre || ''"
           :promedio-torneo="store.stats.promedio"
         />
@@ -465,15 +466,7 @@ const miClubEnTabla = computed(() => {
 const filas = computed(() => {
   const todas = tablaConPosiciones.value
 
-  // El Entrenador y el Organizador pueden ver la tabla completa con todos los equipos
-  // El jugador mantiene su filtro personal si no está usando el buscador
-  if (store.esJugador && !buscar.value) {
-    const miEqId = String(store.miEquipoId || '').trim()
-    if (miEqId) {
-      return todas.filter(e => String(e.id || e._id || '').trim() === miEqId)
-    }
-  }
-
+  // Todos los roles (Organizador, Entrenador y Jugador) ven la tabla completa con todos los equipos
   return todas.filter(e =>
     !buscar.value ||
     e.nombre?.toLowerCase().includes(buscar.value.toLowerCase()) ||
@@ -589,4 +582,3 @@ function colorEquipo(id) {
   justify-content: center;
 }
 </style>
-
