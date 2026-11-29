@@ -138,7 +138,11 @@ export const stats = computed(() => {
     jugados: jug,
     pendientes: pend,
     golesTotales,
-    promGoles
+    promGoles,
+    equipos: totalEquipos,
+    partidos: jug,
+    goles: golesTotales,
+    promedio: promGoles
   }
 })
 
@@ -148,10 +152,14 @@ export const goleadores = computed(() => {
     const jId = idDe(j)
     const eqId = idDe(j.equipo)
     const eq = equipos.value.find(e => idDe(e) === eqId)
+    const num = j.numero ?? j.dorsal
     map[jId] = {
       id: jId,
       _id: jId,
       nombre: [j.nombre, j.apellido && j.apellido !== '-' ? j.apellido : ''].filter(Boolean).join(' '),
+      dorsal: j.dorsal ?? num,
+      numero: num,
+      posicion: j.posicion || 'Jugador',
       equipoId: eqId,
       equipo: eqId,
       equipoNombre: eq?.nombre || '',
@@ -160,16 +168,23 @@ export const goleadores = computed(() => {
     }
   })
 
+  const golesPorPartidos = {}
   partidos.value.forEach(p => {
     if (!esFinalizado(p)) return
     if (Array.isArray(p.goleadores)) {
       p.goleadores.forEach(g => {
         if (g.esAutogol) return
         const jId = idDe(g.jugadorId)
-        if (map[jId]) {
-          map[jId].goles = Math.max(map[jId].goles, Number(g.goles ?? 1))
+        if (jId && map[jId]) {
+          golesPorPartidos[jId] = (golesPorPartidos[jId] || 0) + Number(g.goles ?? 1)
         }
       })
+    }
+  })
+
+  Object.keys(golesPorPartidos).forEach(jId => {
+    if (map[jId]) {
+      map[jId].goles = Math.max(map[jId].goles, golesPorPartidos[jId])
     }
   })
 
@@ -184,10 +199,14 @@ export const asistidores = computed(() => {
     const jId = idDe(j)
     const eqId = idDe(j.equipo)
     const eq = equipos.value.find(e => idDe(e) === eqId)
+    const num = j.numero ?? j.dorsal
     map[jId] = {
       id: jId,
       _id: jId,
       nombre: [j.nombre, j.apellido && j.apellido !== '-' ? j.apellido : ''].filter(Boolean).join(' '),
+      dorsal: j.dorsal ?? num,
+      numero: num,
+      posicion: j.posicion || 'Jugador',
       equipoId: eqId,
       equipo: eqId,
       equipoNombre: eq?.nombre || '',
@@ -196,6 +215,7 @@ export const asistidores = computed(() => {
     }
   })
 
+  const asistenciasPorPartidos = {}
   partidos.value.forEach(p => {
     if (!esFinalizado(p)) return
     if (Array.isArray(p.goleadores)) {
@@ -203,9 +223,15 @@ export const asistidores = computed(() => {
         if (g.esAutogol) return
         const aId = idDe(g.asistenteId)
         if (aId && map[aId]) {
-          map[aId].asistencias = (map[aId].asistencias || 0) + 1
+          asistenciasPorPartidos[aId] = (asistenciasPorPartidos[aId] || 0) + 1
         }
       })
+    }
+  })
+
+  Object.keys(asistenciasPorPartidos).forEach(aId => {
+    if (map[aId]) {
+      map[aId].asistencias = Math.max(map[aId].asistencias, asistenciasPorPartidos[aId])
     }
   })
 
