@@ -5,11 +5,22 @@
         <q-icon :name="matCalendarMonth" size="18px" color="primary" class="q-mr-xs" />
         <span class="text-subtitle2 text-weight-bold text-dark">{{ titulo }}</span>
       </div>
-      <AppActionButton flat dense no-caps tone="primary" label="Ver Fixture" to="/fixture" size="sm" :icon-right="matArrowForward" />
+      <AppActionButton
+        flat
+        dense
+        no-caps
+        tone="primary"
+        label="Ver Fixture"
+        to="/fixture"
+        size="sm"
+        font-weight="600"
+        letter-spacing="0"
+        :icon-right="matArrowForward"
+      />
     </q-card-section>
 
     <q-list separator class="match-mini-list">
-      <q-item v-for="p in partidos" :key="p.id" class="q-py-sm">
+      <q-item v-for="p in partidos" :key="p.id || p._id || `${p.fecha}-${p.localId}-${p.visitanteId}`" class="q-py-sm">
         <q-item-section>
           <div class="row items-center justify-between text-caption text-grey-6 font-mono q-mb-xs">
             <span>Jornada {{ p.fecha }}</span>
@@ -100,7 +111,17 @@ defineProps({
 .border-b {
   border-bottom: 1px solid #e2e8f0;
 }
+.border {
+  border: 1px solid #e2e8f0;
+}
 .bg-slate-50 {
   background-color: #f8fafc;
+}
+.font-10 {
+  font-size: 10px;
+  line-height: 1.35;
+}
+.text-indigo-9 {
+  color: #312e81;
 }
 </style>
