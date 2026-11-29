@@ -3,6 +3,53 @@
     <div class="row q-col-gutter-lg">
       <!-- Columna Izquierda: Lista de Clubes -->
       <div class="col-12 col-md-4">
+        <!-- Original antes de extraerlo a componentes (Lista de Clubes):
+        <q-card flat bordered class="bg-white rounded-borders overflow-hidden">
+          <q-card-section class="q-py-md bg-slate-50 border-b">
+            <div>
+              <div class="text-subtitle1 text-weight-bold text-dark">Clubes del Torneo</div>
+              <div class="text-caption text-grey-6">{{ clubesVisibles.length }} equipos registrados</div>
+            </div>
+          </q-card-section>
+          <q-list separator class="club-list">
+            <q-item
+              v-for="e in clubesVisibles"
+              :key="e.id || e._id"
+              clickable
+              :active="(e.id || e._id) === seleccionId"
+              active-class="active-club-item"
+              class="q-py-md"
+              @click="seleccionId = e.id || e._id"
+            >
+              <q-item-section avatar>
+                <div class="club-list-badge-box" :style="{ backgroundColor: e.escudocolor || e.color || '#059669' }">
+                  <img v-if="e.escudoUrl" :src="e.escudoUrl" alt="Escudo" class="club-list-badge-img" />
+                  <span v-else-if="e.escudoFigura" class="club-list-badge-emoji">{{ e.escudoFigura }}</span>
+                  <span v-else class="club-list-badge-dot" />
+                </div>
+              </q-item-section>
+              <q-item-section>
+                <div class="row items-center justify-between no-wrap">
+                  <div class="row items-center no-wrap ellipsis">
+                    <q-item-label class="text-weight-bold text-dark ellipsis">{{ e.nombre }}</q-item-label>
+                    <q-badge v-if="e.estadoAprobacion === 'Pendiente'" color="amber-9" text-color="white" class="q-ml-xs text-weight-bolder font-10">Pendiente Autorización</q-badge>
+                    <q-badge v-if="store.esJugador && (e.id === store.miEquipoId || e._id === store.miEquipoId)" color="indigo-7" text-color="white" size="xs" class="q-ml-xs text-weight-bold">Tu Club</q-badge>
+                  </div>
+                  <q-badge :color="store.equipoHabilitadoParaJugar(e.id || e._id) ? 'positive' : 'grey-7'" text-color="white" size="xs" class="q-ml-xs text-weight-bold">{{ store.cantidadJugadoresEquipo(e.id || e._id) }}/11 jug.</q-badge>
+                </div>
+                <q-item-label caption class="text-grey-6">{{ e.barriada || e.barrio || 'Sede Barrial' }} · DT: {{ e.capitan || e.tecnico || 'Sin asignar' }}</q-item-label>
+              </q-item-section>
+              <q-item-section side><q-icon :name="matChevronRight" color="grey-5" size="18px" /></q-item-section>
+            </q-item>
+            <q-item v-if="!store.equipos.length" class="q-py-xl text-center">
+              <q-item-section class="text-grey-6">
+                <div class="text-body2 text-weight-medium">Sin equipos registrados</div>
+                <div class="text-caption q-mt-xs">Los clubes son creados automáticamente por cada entrenador al registrarse.</div>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-card>
+        -->
         <ClubesListaCard
           v-model="seleccionId"
           :clubes="clubesVisibles"
@@ -127,7 +174,7 @@
                   <q-badge v-if="esMiClub" color="positive" text-color="white" class="text-weight-bold q-px-sm q-py-xs">
                     ⭐ Tu Club Afiliado
                   </q-badge>
-                  <q-badge v-else color="slate-7" text-color="white" class="text-weight-bold q-px-sm q-py-xs">
+                  <q-badge v-else color="blue-grey-7" text-color="white" class="text-weight-bold q-px-sm q-py-xs">
                     Club Participante
                   </q-badge>
                 </div>
@@ -214,6 +261,51 @@
               </div>
             </div>
 
+            <!-- Original antes de extraerlo a componentes (Tabla del Plantel Oficial):
+            <div class="q-pa-md">
+              <div class="row items-center justify-between q-mb-sm">
+                <div>
+                  <div class="text-subtitle2 text-weight-bold text-dark row items-center q-gutter-xs">
+                    <span>Plantel Oficial del Club</span>
+                    <q-badge v-if="esMiClub" color="indigo-7" text-color="white" class="font-10 text-weight-bold">⭐ Tu Club</q-badge>
+                  </div>
+                  <div v-if="!store.esJugador" class="text-caption text-grey-7 font-mono">
+                    {{ plantel.length }} en nómina · {{ store.cantidadEnCancha(equipo.id) }}/11 en cancha · {{ store.cantidadEnBanca(equipo.id) }} en banca
+                  </div>
+                  <div v-else class="text-caption text-grey-7 font-mono">{{ plantel.length }} futbolistas inscritos · Plantel público oficial</div>
+                </div>
+                <q-btn v-if="!store.esJugador && store.cantidadEnCancha(equipo.id) > 11" unelevated dense size="sm" color="negative" no-caps label="Enviar excedentes a banca" @click="store.enviarExcedentesABanca(equipo.id)" />
+              </div>
+              <div class="table-responsive">
+                <table class="roster-table">
+                  <thead>
+                    <tr>
+                      <th class="th-dorsal text-center">Dorsal</th>
+                      <th class="th-name text-left">Jugador</th>
+                      <th class="th-pos text-center">Posición / Rol</th>
+                      <th class="th-goles text-center">Goles</th>
+                      <th class="th-cards text-center">Tarjetas</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="j in plantel" :key="j.id" class="roster-row" :class="{ 'bg-indigo-50 border-l-4 border-indigo-7': esElMismoJugador(j) }">
+                      <td class="text-center font-mono text-weight-bold text-primary">
+                        <span class="dorsal-tag">#{{ j.dorsal ?? j.numero ?? '—' }}</span>
+                        <q-btn v-if="store.esJugador && esElMismoJugador(j)" flat round dense size="xs" color="indigo-7" label="Editar" @click="abrirDialogoCambioDorsal(j)" />
+                      </td>
+                      <td class="text-weight-bold text-dark">{{ [j.nombre, j.apellido].filter(Boolean).join(' ') }}</td>
+                      <td class="text-center"><span class="pos-badge">{{ store.normalizarPosicion(j.posicion) === 'banca' ? '🪑 En Banca' : (j.posicion || 'Delantero') }}</span></td>
+                      <td class="text-center font-mono text-weight-bold">{{ j.goles ?? 0 }}</td>
+                      <td class="text-center">
+                        <span class="card-pill bg-amber-500 text-white q-mr-xs">{{ j.amarillas ?? 0 }}</span>
+                        <span class="card-pill bg-rose-600 text-white">{{ j.rojas ?? 0 }}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            -->
             <!-- Tabla de Plantel -->
             <PlantelTableCard
               :plantel="plantel"
@@ -341,8 +433,8 @@
               <q-badge
                 v-for="d in dorsalesOcupadosEquipo"
                 :key="d.numero"
-                color="rose-2"
-                text-color="rose-10"
+                color="red-2"
+                text-color="red-10"
                 class="text-weight-medium font-mono font-11"
               >
                 #{{ d.numero }} ({{ d.nombre }})
@@ -456,14 +548,12 @@
 import { ref, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
-import { useTorneo, ROLES } from '../store/torneo.js'
+import { useTorneo } from '../store/torneo.js'
 import AppActionButton from '../components/AppActionButton.vue'
 import EquipoDialog from '../components/EquipoDialog.vue'
 import PlantelTableCard from '../components/PlantelTableCard.vue'
 import ClubesListaCard from '../components/ClubesListaCard.vue'
 import {
-  matAdd,
-  matPersonAdd,
   matChevronRight,
   matTouchApp,
   matPlace,
