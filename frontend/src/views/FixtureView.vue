@@ -25,7 +25,7 @@
               style="min-width: 195px"
             >
               <template #prepend>
-                <q-icon :name="matShield" size="18px" color="emerald-8" />
+                <q-icon :name="matShield" size="18px" color="positive" />
               </template>
             </q-select>
           </div>
@@ -35,7 +35,7 @@
             <q-toggle
               v-model="mostrarSoloMiClub"
               dense
-              color="emerald-8"
+              color="positive"
               size="sm"
             />
             <span class="text-caption font-11 text-weight-bold q-ml-xs text-slate-800">
@@ -75,7 +75,7 @@
     >
       <div class="row items-center justify-between no-wrap q-col-gutter-md">
         <div class="row items-center q-gutter-md">
-          <q-avatar size="44px" color="emerald-7" text-color="white" class="text-weight-bold text-h6 shadow-1">
+          <q-avatar size="44px" color="positive" text-color="white" class="text-weight-bold text-h6 shadow-1">
             ⚔️
           </q-avatar>
           <div>
@@ -165,15 +165,7 @@
                 v-else-if="!finalizado(p)"
                 class="text-caption text-indigo-9 bg-indigo-50 q-px-xs q-py-xs rounded border border-indigo-2 font-10 text-weight-bold"
               >
-                ⏳ En preparación previa (Se disputa el {{ formatearFecha(p.fechaHora) }})
-              </span>
-
-              <!-- Indicador para Organizador / Jugador si el partido no ha ocurrido -->
-              <span
-                v-else-if="!finalizado(p) && !yaPasoElPartido(p)"
-                class="text-caption text-indigo-9 bg-indigo-50 q-px-xs q-py-xs rounded border border-indigo-2 font-10 text-weight-bold"
-              >
-                ⏳ En preparación previa (Se disputa el {{ formatearFecha(p.fechaHora) }})
+                ⏳ En preparación previa{{ p.fechaHora ? ` (Se disputa el ${formatearFecha(p.fechaHora)})` : '' }}
               </span>
 
               <span
@@ -221,16 +213,10 @@
                     <span class="score-num">{{ p.golesLocal }}</span>
                     <span class="score-divider">-</span>
                     <span class="score-num">{{ p.golesVisitante }}</span>
-                  
-    
-
-</template>
+                  </template>
                   <template v-else>
                     <span class="score-vs text-caption text-grey-5 font-bold">VS</span>
-                  
-    
-
-</template>
+                  </template>
                 </div>
               </div>
 
@@ -266,7 +252,7 @@
                   dense
                   no-caps
                   size="xs"
-                  color="emerald-9"
+                  color="positive"
                   :icon="matBolt"
                   label="⚡ Auto-asignar Goleadores"
                   :loading="generandoGoleadoresId === (p.id || p._id)"
@@ -384,7 +370,7 @@
         <!-- Encabezado Fijo con buen espacio y padding -->
         <q-card-section class="bg-slate-900 text-white row items-center justify-between q-py-md q-px-lg shrink-0 border-b border-slate-800">
           <div class="row items-center q-gutter-sm">
-            <q-avatar size="32px" color="emerald-9" text-color="white">
+            <q-avatar size="32px" color="positive" text-color="white">
               <q-icon :name="matSportsScore" size="20px" />
             </q-avatar>
             <div class="text-subtitle1 text-weight-bolder text-white tracking-wide">
@@ -408,7 +394,7 @@
               <div class="text-caption text-weight-bold text-dark ellipsis q-mb-xs" :title="nombre(partidoEditandoPuntuacion.localId)">
                 {{ nombre(partidoEditandoPuntuacion.localId) }}
               </div>
-              <q-badge color="emerald-1" text-color="emerald-9" class="text-weight-bolder font-10 q-mb-xs">Local</q-badge>
+              <q-badge color="emerald-1" text-color="positive" class="text-weight-bolder font-10 q-mb-xs">Local</q-badge>
               <div class="row items-center justify-center q-gutter-xs q-mt-xs">
                 <q-btn round dense flat size="sm" :icon="matRemove" :disable="golesLocalInput <= 0" @click="golesLocalInput = Math.max(0, golesLocalInput - 1); sincronizarGolesModal()" />
                 <span class="font-mono text-h4 text-weight-bolder text-emerald-8 q-px-xs">{{ golesLocalInput }}</span>
@@ -928,7 +914,7 @@
 import { ref, computed } from 'vue'
 import { useQuasar } from 'quasar'
 import { useTorneo } from '../store/torneo.js'
-import { matCalendarMonth, matEvent, matEventBusy, matSportsSoccer, matBolt, matSportsScore, matEdit, matCheckCircle, matClose, matAdd, matRemove, matShield } from '@quasar/extras/material-icons'
+import { matCalendarMonth, matEvent, matEventBusy, matSportsSoccer, matBolt, matSportsScore, matCheckCircle, matClose, matAdd, matRemove, matShield } from '@quasar/extras/material-icons'
 
 const $q = useQuasar()
 const store = useTorneo()
@@ -2072,4 +2058,3 @@ function formatearFecha(f) {
 }
 
 </style>
-
