@@ -1213,7 +1213,7 @@ import { ref, computed, onMounted } from 'vue'
 import logoCrest from './assets/images/league_crest_badge_1790957070182.jpg'
 import { useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
-import { useTorneo, ROLES } from './store/torneo.js'
+import { useTorneo } from './store/torneo.js'
 import PartidoDialog from './components/PartidoDialog.vue'
 import EquipoDialog from './components/EquipoDialog.vue'
 
@@ -1224,13 +1224,11 @@ import {
   matCalendarMonth,
   matShield,
   matMilitaryTech,
-  matGroupAdd,
   matRefresh,
   matSports,
   matLogin,
   matPersonAdd,
   matLogout,
-  matKey,
   matPerson,
   matLock,
   matVisibility,
@@ -1239,7 +1237,6 @@ import {
   matCheckCircle,
   matNotifications,
   matDoneAll,
-  matClose,
   matManageAccounts,
   matSettings,
   matVpnKey,
@@ -1863,6 +1860,12 @@ body {
 }
 
 /* Clases utilitarias de color y contraste */
+.font-10 {
+  font-size: 10px;
+}
+.font-12 {
+  font-size: 12px;
+}
 .bg-slate-900 {
   background-color: #0f172a !important;
 }
@@ -1872,9 +1875,13 @@ body {
 .bg-slate-200 {
   background-color: #e2e8f0 !important;
 }
+.bg-slate-100 {
+  background-color: #f1f5f9 !important;
+}
 .bg-slate-50 {
   background-color: #f8fafc !important;
 }
+.text-slate-950,
 .text-slate-900 {
   color: #0f172a !important;
 }
@@ -1884,8 +1891,23 @@ body {
 .text-slate-700 {
   color: #334155 !important;
 }
+.text-slate-600 {
+  color: #475569 !important;
+}
+.text-slate-500 {
+  color: #64748b !important;
+}
+.text-slate-400 {
+  color: #94a3b8 !important;
+}
 .text-slate-300 {
   color: #cbd5e1 !important;
+}
+.text-slate-200 {
+  color: #e2e8f0 !important;
+}
+.text-slate-100 {
+  color: #f1f5f9 !important;
 }
 .text-emerald-4, .text-emerald-400 {
   color: #34d399 !important;
@@ -1893,6 +1915,8 @@ body {
 .text-emerald-300 {
   color: #6ee7b7 !important;
 }
+.text-emerald-700,
+.text-emerald-8,
 .text-emerald-800 {
   color: #065f46 !important;
 }
@@ -1902,20 +1926,111 @@ body {
 .bg-emerald-100 {
   background-color: #d1fae5 !important;
 }
-.bg-emerald-1, .bg-emerald-50 {
+.bg-emerald-1, .bg-emerald-5, .bg-emerald-50 {
   background-color: #ecfdf5 !important;
+}
+.border-emerald-2 {
+  border-color: #a7f3d0 !important;
+}
+.border-emerald-3 {
+  border-color: #6ee7b7 !important;
+}
+.border-emerald-4 {
+  border-color: #34d399 !important;
+}
+.border-emerald-6 {
+  border-color: #059669 !important;
 }
 .border-emerald-8 {
   border: 1px solid #059669 !important;
 }
-.bg-amber-1 {
+.bg-amber-1, .bg-amber-50 {
   background-color: #fffbeb !important;
+}
+.border-amber-3, .border-amber-300 {
+  border-color: #fcd34d !important;
+}
+.border-amber-400 {
+  border-color: #fbbf24 !important;
 }
 .border-amber-8 {
   border: 1px solid #d97706 !important;
 }
 .text-amber-10 {
   color: #92400e !important;
+}
+.bg-indigo-50 {
+  background-color: #eef2ff !important;
+}
+.border-indigo-2 {
+  border-color: #c7d2fe !important;
+}
+.border-indigo-7 {
+  border-color: #4338ca !important;
+}
+.bg-rose-50 {
+  background-color: #fff1f2 !important;
+}
+.bg-rose-100 {
+  background-color: #ffe4e6 !important;
+}
+.bg-rose-600 {
+  background-color: #e11d48 !important;
+}
+.bg-rose-9 {
+  background-color: #881337 !important;
+}
+.text-rose-7 {
+  color: #be123c !important;
+}
+.text-rose-8 {
+  color: #9f1239 !important;
+}
+.text-rose-9 {
+  color: #881337 !important;
+}
+.border-rose-2 {
+  border-color: #fecdd3 !important;
+}
+.border-rose-3, .border-rose-300 {
+  border-color: #fda4af !important;
+}
+.bg-teal-50 {
+  background-color: #f0fdfa !important;
+}
+.text-teal-700 {
+  color: #0f766e !important;
+}
+.border {
+  border: 1px solid #e2e8f0;
+}
+.border-b {
+  border-bottom: 1px solid #e2e8f0;
+}
+.border-t {
+  border-top: 1px solid #e2e8f0;
+}
+.border-y {
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+.border-slate-200 {
+  border-color: #e2e8f0 !important;
+}
+.border-slate-300 {
+  border-color: #cbd5e1 !important;
+}
+.border-slate-800 {
+  border-color: #1e293b !important;
+}
+.rounded-lg {
+  border-radius: 8px;
+}
+.p-1 {
+  padding: 4px;
+}
+.p-3 {
+  padding: 12px;
 }
 
 /* Header Styles */
