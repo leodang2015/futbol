@@ -188,6 +188,101 @@
           </div>
         </q-banner>
 
+        <!-- Original antes de extraerlo a componentes (Tabla Oficial de Posiciones):
+        <q-card flat bordered class="main-table-card bg-white rounded-borders overflow-hidden">
+          <q-card-section class="table-toolbar row items-center justify-between q-col-gutter-sm bg-slate-50 border-b">
+            <div v-if="store.esOrganizador || store.esEntrenador" class="row items-center q-gutter-sm">
+              <q-input v-model="buscar" dense outlined bg-color="white" placeholder="Buscar club por nombre o barrio..." class="search-input" clearable>
+                <template #prepend><q-icon :name="matSearch" size="18px" color="grey-6" /></template>
+              </q-input>
+              <span v-if="buscar" class="text-caption text-grey-6 font-mono">{{ filas.length }} resultado(s)</span>
+              <q-badge v-if="store.esEntrenador && miClubEnTabla" color="positive" text-color="white" class="font-11">
+                Tu Club: {{ miClubEnTabla.nombre }} (Puesto #{{ miClubEnTabla.pos }})
+              </q-badge>
+            </div>
+            <div v-else class="row items-center q-gutter-xs">
+              <q-icon :name="matLock" size="18px" color="indigo-8" class="q-mr-xs" />
+              <span class="text-subtitle2 text-weight-bold text-slate-800">
+                Información de tu Club: {{ miClubEnTabla?.nombre || store.miEquipo?.nombre || 'Tu Equipo' }}
+              </span>
+              <q-badge color="indigo-8" text-color="white" class="text-weight-bolder font-11 q-ml-xs shadow-1">
+                Puesto Oficial: {{ miClubEnTabla?.pos ? ('#' + miClubEnTabla.pos) : '—' }}
+              </q-badge>
+            </div>
+            <div class="row items-center q-gutter-md text-caption text-grey-7">
+              <div class="row items-center q-gutter-xs"><span class="legend-badge legend-v">V</span><span class="text-weight-bold text-slate-800">Victoria (+3)</span></div>
+              <div class="row items-center q-gutter-xs"><span class="legend-badge legend-e">E</span><span class="text-weight-bold text-slate-800">Empate (+1)</span></div>
+              <div class="row items-center q-gutter-xs"><span class="legend-badge legend-d">D</span><span class="text-weight-bold text-slate-800">Derrota (0)</span></div>
+            </div>
+          </q-card-section>
+          <div class="table-responsive">
+            <table class="posiciones-table">
+              <thead>
+                <tr>
+                  <th class="th-pos text-center">#</th>
+                  <th class="th-club text-left">Club</th>
+                  <th class="th-num text-center">PJ</th>
+                  <th class="th-num text-center">G</th>
+                  <th class="th-num text-center">E</th>
+                  <th class="th-num text-center">P</th>
+                  <th class="th-num text-center">GF</th>
+                  <th class="th-num text-center">GC</th>
+                  <th class="th-num text-center">DG</th>
+                  <th class="th-pts text-center">PTS</th>
+                  <th class="th-racha text-center">Forma</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="e in filas" :key="e.id" class="table-row" :class="{ 'leader-row': e.pos === 1, 'playoff-zone': e.pos > 1 && e.pos <= 4 }">
+                  <td class="text-center font-mono td-pos">
+                    <span v-if="e.pos === 1" class="rank-crown text-amber-500 font-bold">1★</span>
+                    <span v-else class="rank-num text-weight-medium">{{ e.pos }}</span>
+                  </td>
+                  <td class="td-club">
+                    <div class="row items-center no-wrap">
+                      <span class="club-color-dot q-mr-sm" :style="{ background: e.color }" />
+                      <span class="text-weight-bold text-dark ellipsis">{{ e.nombre }}</span>
+                      <span v-if="e.barriada" class="text-caption text-grey-6 q-ml-sm hidden sm:inline">({{ e.barriada }})</span>
+                    </div>
+                  </td>
+                  <td class="text-center font-mono td-stat">{{ e.pj }}</td>
+                  <td class="text-center font-mono td-stat">{{ e.pg }}</td>
+                  <td class="text-center font-mono td-stat">{{ e.pe }}</td>
+                  <td class="text-center font-mono td-stat">{{ e.pp }}</td>
+                  <td class="text-center font-mono td-stat text-grey-8">{{ e.gf }}</td>
+                  <td class="text-center font-mono td-stat text-grey-8">{{ e.gc }}</td>
+                  <td class="text-center font-mono td-stat text-weight-bold" :class="e.dg > 0 ? 'text-positive' : e.dg < 0 ? 'text-negative' : 'text-grey-6'">
+                    {{ e.dg > 0 ? `+${e.dg}` : e.dg }}
+                  </td>
+                  <td class="text-center font-mono td-pts text-weight-bolder text-primary">{{ e.pts }}</td>
+                  <td class="text-center td-racha">
+                    <div v-if="e.racha && e.racha.length" class="row items-center justify-center q-gutter-xs no-wrap">
+                      <span v-for="(r, idx) in e.racha.slice(-4)" :key="idx" class="racha-chip" :class="{ 'racha-v': r === 'V', 'racha-e': r === 'E', 'racha-d': r === 'D' }">{{ r }}</span>
+                    </div>
+                    <span v-else class="text-caption text-grey-6 font-mono bg-slate-100 q-px-xs rounded-borders">Sin partidos</span>
+                  </td>
+                </tr>
+                <tr v-if="!filas.length">
+                  <td colspan="11" class="text-center q-py-xl text-grey-6">
+                    <div class="q-py-md">
+                      <q-icon :name="matSports" size="36px" color="grey-4" class="q-mb-sm" />
+                      <div class="text-body2 text-weight-medium">{{ buscar ? `No se encontraron clubes que coincidan con "${buscar}"` : 'No hay clubes registrados todavía en MongoDB Atlas.' }}</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <q-card-section class="table-footer row items-center justify-between text-caption text-grey-7 bg-slate-50 border-t">
+            <div class="row items-center q-gutter-xs">
+              <span class="zone-marker bg-primary" />
+              <span v-if="store.esOrganizador">Zona de clasificación a fase final (puestos 1 a 4)</span>
+              <span v-else>Tu club ocupa el puesto {{ miClubEnTabla?.pos ? `${miClubEnTabla.pos}°` : '—' }} en la competencia oficial</span>
+            </div>
+            <div class="font-mono text-grey-8">Promedio del torneo: <strong class="text-dark">{{ store.stats.promedio }}</strong> goles/partido</div>
+          </q-card-section>
+        </q-card>
+        -->
         <PosicionesTableCard
           v-model="buscar"
           :filas="filas"
@@ -201,6 +296,81 @@
 
       <!-- Columna Lateral: Resumen de Partidos & Goleadores -->
       <div class="col-12 col-lg-4 q-gutter-y-md">
+        <!-- Original antes de extraerlo a componentes (Resúmenes Laterales: Partidos Recientes, Top Goleadores y Top Asistidores):
+        <q-card flat bordered class="bg-white rounded-borders overflow-hidden">
+          <q-card-section class="row items-center justify-between q-py-sm bg-slate-50 border-b">
+            <div class="row items-center">
+              <q-icon :name="matCalendarMonth" size="18px" color="primary" class="q-mr-xs" />
+              <span class="text-subtitle2 text-weight-bold text-dark">{{ store.esOrganizador ? 'Partidos Recientes' : 'Partidos de tu Club' }}</span>
+            </div>
+            <q-btn flat dense no-caps color="primary" label="Ver Fixture" to="/fixture" size="sm" :icon-right="matArrowForward" />
+          </q-card-section>
+          <q-list separator class="match-mini-list">
+            <q-item v-for="p in partidosResumen" :key="p.id" class="q-py-sm">
+              <q-item-section>
+                <div class="row items-center justify-between text-caption text-grey-6 font-mono q-mb-xs">
+                  <span>Jornada {{ p.fecha }}</span>
+                  <q-badge :color="finalizado(p) ? 'positive' : 'amber-8'" text-color="white" size="xs">{{ finalizado(p) ? 'Finalizado' : 'En Preparación' }}</q-badge>
+                </div>
+                <div class="row items-center justify-between no-wrap">
+                  <div class="row items-center no-wrap ellipsis" style="max-width: 140px">
+                    <span class="club-color-dot q-mr-xs" :style="{ background: colorEquipo(p.localId) }" />
+                    <span class="text-weight-medium ellipsis">{{ nombreEquipo(p.localId) }}</span>
+                  </div>
+                  <div class="font-mono text-weight-bolder text-dark q-px-sm">{{ finalizado(p) ? `${p.golesLocal} - ${p.golesVisitante}` : 'vs' }}</div>
+                  <div class="row items-center justify-end no-wrap ellipsis" style="max-width: 140px">
+                    <span class="text-weight-medium ellipsis text-right">{{ nombreEquipo(p.visitanteId) }}</span>
+                    <span class="club-color-dot q-ml-xs" :style="{ background: colorEquipo(p.visitanteId) }" />
+                  </div>
+                </div>
+                <div v-if="finalizado(p) && p.goleadores && p.goleadores.length" class="text-caption text-grey-8 font-mono font-10 q-mt-xs bg-slate-50 q-pa-xs rounded-borders border">
+                  <div class="row items-center q-gutter-xs">
+                    <span class="text-emerald-9 text-weight-bold">⚽ Goles:</span>
+                    <span class="text-dark">{{ p.goleadores.map(g => `${g.nombre}${g.dorsal ? ` (#${g.dorsal})` : ''}${g.minuto ? ` ${g.minuto}'` : ''}`).join(' · ') }}</span>
+                  </div>
+                  <div v-if="p.goleadores.some(g => g.asistenteNombre)" class="row items-center q-gutter-xs q-mt-xs">
+                    <span class="text-indigo-9 text-weight-bold">🎯 Asistencias:</span>
+                    <span class="text-dark">{{ p.goleadores.filter(g => g.asistenteNombre).map(g => `${g.asistenteNombre} ➔ ${g.nombre}`).join(' · ') }}</span>
+                  </div>
+                </div>
+              </q-item-section>
+            </q-item>
+            <q-item v-if="!store.partidos.length" class="q-py-md text-center text-grey-6">
+              <q-item-section><div class="text-caption">Aún no se han programado partidos</div></q-item-section>
+            </q-item>
+          </q-list>
+        </q-card>
+
+        <q-card flat bordered class="bg-white rounded-borders overflow-hidden">
+          <q-card-section class="row items-center justify-between q-py-sm bg-slate-50 border-b">
+            <div class="row items-center"><q-icon :name="matMilitaryTech" size="18px" color="amber-9" class="q-mr-xs" /><span class="text-subtitle2 text-weight-bold text-dark">Top Goleadores</span></div>
+            <q-btn flat dense no-caps color="primary" label="Ver Tabla" to="/ranking" size="sm" :icon-right="matArrowForward" />
+          </q-card-section>
+          <q-list separator>
+            <q-item v-for="(jugador, idx) in goleadoresResumen" :key="jugador.id" class="q-py-sm">
+              <q-item-section avatar style="min-width: 32px"><span class="font-mono text-weight-bold" :class="idx === 0 ? 'text-amber-8 text-h6' : 'text-grey-7'">{{ idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.` }}</span></q-item-section>
+              <q-item-section><q-item-label class="text-weight-bold text-dark">{{ jugador.nombre }} {{ jugador.apellido || '' }}</q-item-label><q-item-label caption class="text-grey-6">Dorsal #{{ jugador.numero || jugador.dorsal || '-' }} · {{ nombreEquipo(jugador.equipoId ?? jugador.equipo) }}</q-item-label></q-item-section>
+              <q-item-section side><q-badge color="positive" text-color="white" class="font-mono text-weight-bold q-px-sm">{{ jugador.goles || 0 }} goles ⚽</q-badge></q-item-section>
+            </q-item>
+            <q-item v-if="!goleadoresResumen.length" class="q-py-md text-center text-grey-6"><q-item-section><div class="text-caption">Aún no hay goleadores registrados</div></q-item-section></q-item>
+          </q-list>
+        </q-card>
+
+        <q-card flat bordered class="bg-white rounded-borders overflow-hidden">
+          <q-card-section class="row items-center justify-between q-py-sm bg-slate-50 border-b">
+            <div class="row items-center"><q-icon :name="matAutoAwesome" size="18px" color="blue-9" class="q-mr-xs" /><span class="text-subtitle2 text-weight-bold text-dark">Top Asistidores</span></div>
+            <q-btn flat dense no-caps color="primary" label="Ver Ranking" to="/ranking" size="sm" :icon-right="matArrowForward" />
+          </q-card-section>
+          <q-list separator>
+            <q-item v-for="(jugador, idx) in asistidoresResumen" :key="jugador.id" class="q-py-sm">
+              <q-item-section avatar style="min-width: 32px"><span class="font-mono text-weight-bold" :class="idx === 0 ? 'text-blue-8 text-h6' : 'text-grey-7'">{{ idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.` }}</span></q-item-section>
+              <q-item-section><q-item-label class="text-weight-bold text-dark">{{ jugador.nombre }} {{ jugador.apellido || '' }}</q-item-label><q-item-label caption class="text-grey-6">Dorsal #{{ jugador.numero || jugador.dorsal || '-' }} · {{ nombreEquipo(jugador.equipoId ?? jugador.equipo) }}</q-item-label></q-item-section>
+              <q-item-section side><q-badge color="indigo-8" text-color="white" class="font-mono text-weight-bold q-px-sm">{{ jugador.asistencias || 0 }} asist. 🎯</q-badge></q-item-section>
+            </q-item>
+            <q-item v-if="!asistidoresResumen.length" class="q-py-md text-center text-grey-6"><q-item-section><div class="text-caption">Aún no hay asistencias registradas</div></q-item-section></q-item>
+          </q-list>
+        </q-card>
+        -->
         <PartidosRecientesCard
           :titulo="store.esOrganizador ? 'Partidos Recientes' : 'Partidos de tu Club'"
           :partidos="partidosResumen"
@@ -224,7 +394,6 @@
         />
 
         <ResumenRankingCard
-          class="q-mt-md"
           titulo="Top Asistidores"
           :icon="matAutoAwesome"
           icon-color="blue-9"
