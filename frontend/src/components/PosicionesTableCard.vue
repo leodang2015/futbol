@@ -20,7 +20,7 @@
         <span v-if="modelValue" class="text-caption text-grey-6 font-mono">
           {{ filas.length }} resultado(s)
         </span>
-        <q-badge v-if="esEntrenador && miClubEnTabla" color="emerald-9" text-color="white" class="font-11">
+        <q-badge v-if="esEntrenador && miClubEnTabla" color="positive" text-color="white" class="font-11">
           Tu Club: {{ miClubEnTabla.nombre }} (Puesto #{{ miClubEnTabla.pos }})
         </q-badge>
       </div>
@@ -71,7 +71,7 @@
         <tbody>
           <tr
             v-for="e in filas"
-            :key="e.id"
+            :key="e.id || e._id || e.nombre"
             class="table-row"
             :class="{ 'leader-row': e.pos === 1, 'playoff-zone': e.pos > 1 && e.pos <= 4 }"
           >
@@ -321,4 +321,16 @@ defineEmits(['update:modelValue'])
 .bg-slate-50 {
   background-color: #f8fafc;
 }
+.bg-slate-100 {
+  background-color: #f1f5f9;
+}
+.font-11 {
+  font-size: 11px;
+}
+.td-pos,
+.td-stat,
+.td-pts {
+  font-variant-numeric: tabular-nums;
+}
 </style>
+
