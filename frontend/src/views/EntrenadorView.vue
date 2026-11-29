@@ -2,7 +2,7 @@
   <!-- SI ES ORGANIZADOR: ACCESO RESTRINGIDO - EL ORGANIZADOR NO PUEDE VER LA PIZARRA DT DE NINGÚN EQUIPO -->
   <div v-if="store.esOrganizador" class="q-pa-xl text-center">
     <q-card flat bordered class="bg-white rounded-borders q-pa-xl max-w-lg q-mx-auto shadow-1 border-rose-3">
-      <q-avatar size="64px" color="rose-1" text-color="negative" class="q-mb-md">
+      <q-avatar size="64px" color="red-1" text-color="negative" class="q-mb-md">
         <q-icon :name="matLock" size="36px" />
       </q-avatar>
       <div class="text-h6 text-weight-bold text-slate-900 q-mb-xs">
@@ -155,7 +155,7 @@
             📥 Nuevos Fichajes Liberados para tu Club ({{ solicitudesLlegadaPendientes.length }})
           </span>
         </div>
-        <q-badge color="emerald-8" text-color="white" class="text-weight-bold">
+        <q-badge color="positive" text-color="white" class="text-weight-bold">
           Fase 2: Visto Bueno del DT Destino
         </q-badge>
       </div>
@@ -659,6 +659,56 @@
 
         <!-- Columna Derecha: Asignación y Selección de Posición -->
         <div class="col-12 col-lg-5">
+          <!-- Original antes de extraerlo a componentes (Lista de Participantes de Pizarra DT):
+          <q-card flat bordered class="bg-white rounded-borders">
+            <q-card-section class="bg-slate-900 text-white row items-center justify-between q-py-sm">
+              <div class="row items-center q-gutter-xs">
+                <q-icon :name="matSwapHoriz" size="20px" color="amber" />
+                <span class="text-subtitle2 text-weight-bold">Asignar Posiciones de Jugadores</span>
+              </div>
+              <q-badge color="primary" text-color="white" :label="`${jugadoresDelEquipo.length} futbolistas`" />
+            </q-card-section>
+            <q-card-section class="q-pa-md">
+              <div class="text-caption text-grey-7 q-mb-md">
+                Como Entrenador, selecciona la posición táctica o asigna el rol "En Banca" a tus suplentes. Solo pueden jugar 11 en cancha.
+              </div>
+              <q-banner v-if="mensajeExito" dense rounded class="bg-emerald-1 text-positive q-mb-md text-caption">
+                {{ mensajeExito }}
+              </q-banner>
+              <q-list v-if="jugadoresDelEquipo.length" separator class="rounded-borders overflow-hidden border">
+                <q-item v-for="j in jugadoresDelEquipo" :key="j.id" class="q-py-sm items-center">
+                  <q-item-section avatar style="min-width: 44px">
+                    <div class="dorsal-badge text-weight-bold text-center" :style="{ backgroundColor: colorPorPosicion(j.posicion) }">
+                      {{ j.numero || j.dorsal || '—' }}
+                    </div>
+                  </q-item-section>
+                  <q-item-section>
+                    <div class="row items-center q-gutter-xs">
+                      <span class="text-weight-bold text-slate-800">{{ j.nombre }} {{ j.apellido || '' }}</span>
+                      <q-badge v-if="esElCapitan(j)" color="amber-9" text-color="white" class="text-weight-bolder font-10 q-px-xs">Ⓒ CAPITÁN OFICIAL</q-badge>
+                    </div>
+                    <q-item-label caption class="text-grey-6">
+                      Estado: {{ normalizarPos(j.posicion) === 'banca' ? '🪑 En Banca' : j.posicion || 'Delantero' }}
+                    </q-item-label>
+                  </q-item-section>
+                  <q-item-section side class="row items-center no-wrap q-gutter-xs">
+                    <q-btn v-if="puedeEditarPizarra && !esElCapitan(j)" dense flat round size="sm" color="amber-8" :icon="matMilitaryTech" @click="nombrarCapitan(j)" />
+                    <q-select
+                      v-if="puedeEditarPizarra"
+                      :model-value="normalizarPos(j.posicion) === 'banca' ? 'En Banca' : (j.posicion || 'Delantero')"
+                      :options="posicionesDisponibles"
+                      outlined
+                      dense
+                      options-dense
+                      @update:model-value="cambiarPosicion(j, $event)"
+                      style="font-size: 11px; width: 130px;"
+                    />
+                  </q-item-section>
+                </q-item>
+              </q-list>
+            </q-card-section>
+          </q-card>
+          -->
           <EntrenadorPlantelListCard
             :jugadores="jugadoresDelEquipo"
             :equipo-nombre="equipoActual?.nombre || ''"
@@ -852,15 +902,10 @@ import {
   matInfo,
   matMilitaryTech,
   matShield,
-  matSportsSoccer,
   matCalendarMonth,
-  matAdd,
-  matDelete,
-  matSend,
   matCloudUpload,
   matClose,
   matCheck,
-  matBolt,
   matLock
 } from '@quasar/extras/material-icons'
 
