@@ -13,12 +13,14 @@
         :label="actionLabel"
         to="/ranking"
         size="sm"
+        font-weight="600"
+        letter-spacing="0"
         :icon-right="matArrowForward"
       />
     </q-card-section>
 
     <q-list separator>
-      <q-item v-for="(jugador, idx) in jugadores" :key="jugador.id" class="q-py-sm">
+      <q-item v-for="(jugador, idx) in jugadores" :key="jugador.id || jugador._id || `${jugador.nombre}-${idx}`" class="q-py-sm">
         <q-item-section avatar style="min-width: 32px">
           <span class="font-mono text-weight-bold" :class="idx === 0 ? `${rankColorClass} text-h6` : 'text-grey-7'">
             {{ idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.` }}
