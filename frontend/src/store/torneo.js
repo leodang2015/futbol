@@ -4,7 +4,19 @@ import { reactive, ref } from 'vue'
 // auth (Usuario), torneo (Torneo), equipo (Equipo), jugador (Jugador) y partido (Partido)
 export * from './api.js'
 export * from './modules/authStore.js'
-export * from './modules/torneoStore.js'
+export {
+  torneo,
+  error,
+  notificacionesGuardadas,
+  notificaciones,
+  notificacionesNoLeidas,
+  notificacionesDelUsuario,
+  cargarTorneo,
+  crearTorneo,
+  cargarNotificaciones,
+  marcarNotificacionLeida,
+  marcarTodasNotificacionesLeidas
+} from './modules/torneoStore.js'
 export * from './modules/equipoStore.js'
 export * from './modules/jugadorStore.js'
 export * from './modules/partidoStore.js'
