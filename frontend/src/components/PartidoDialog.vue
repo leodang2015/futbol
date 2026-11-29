@@ -326,7 +326,7 @@
               <div class="text-caption text-weight-bolder text-slate-900">
                 2. Separación de días entre cada partido *
               </div>
-              <q-badge color="emerald-9" text-color="white" class="font-mono text-weight-bolder font-12 q-px-xs">
+              <q-badge color="positive" text-color="white" class="font-mono text-weight-bolder font-12 q-px-xs">
                 {{ intervaloDiasIA === 1 ? '1 día (Días consecutivos)' : `${intervaloDiasIA} días entre partidos` }}
               </q-badge>
             </div>
@@ -379,7 +379,7 @@
 import { ref, computed } from 'vue'
 import { useTorneo } from '../store/torneo.js'
 import { useQuasar } from 'quasar'
-import { matSportsScore, matClose, matRemove, matAdd, matCheck, matAutoAwesome } from '@quasar/extras/material-icons'
+import { matSportsScore, matClose, matCheck, matAutoAwesome } from '@quasar/extras/material-icons'
 
 const props = defineProps({ modelValue: Boolean })
 const emit = defineEmits(['update:modelValue'])
