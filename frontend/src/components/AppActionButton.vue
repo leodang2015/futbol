@@ -67,4 +67,3 @@ const colorByTone = {
   letter-spacing: var(--app-action-letter-spacing);
 }
 </style>
-
